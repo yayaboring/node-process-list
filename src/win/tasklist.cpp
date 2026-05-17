@@ -267,7 +267,7 @@ static T wmicall(WMI *wmi, WMIEntry *entry,
                  const wchar_t *fieldName,
                  T defaultValue) {
   WMIEntry outParams;
-  BSTR handlePath = wmiprop<BSTR>(entry, L"__Path", L"");
+  BSTR handlePath = wmiprop<BSTR>(entry, L"__Path", nullptr);
 
   if (handlePath == L"") {
     return defaultValue;
